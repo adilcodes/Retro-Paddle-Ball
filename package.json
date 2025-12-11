@@ -1,6 +1,7 @@
 {
   "name": "retro-paddle-ball",
   "private": true,
+  "description": "My First Phaser Game, it also includes the notes I took while learning Phaser.",
   "version": "0.0.0",
   "type": "module",
   "scripts": {
