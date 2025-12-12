@@ -20,7 +20,7 @@ export default class GameScene extends Phaser.Scene {
   init(data) {
     // level is passed from MenuScene or LevelCompleteScene
     this.level = data.level || 1;
-    this.levelTarget = this.level === 1 ? 1 : 2; // bricks to clear to complete level
+    this.levelTarget = this.level === 1 ? 20 : 40; // bricks to clear to complete level
   }
 
   create() {
@@ -194,7 +194,7 @@ export default class GameScene extends Phaser.Scene {
     }
 
     // Level tuning
-    const totalBricks = level === 1 ? 40 : 60;
+    const totalBricks = level === 1 ? 30 : 50;
     const cols = 10; // bricks per row
     const rows = Math.ceil(totalBricks / cols);
     const brickWidth = 79;
