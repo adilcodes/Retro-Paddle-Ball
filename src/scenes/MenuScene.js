@@ -8,19 +8,19 @@ export default class MenuScene extends Phaser.Scene {
   create() {
     const { width, height } = this.scale;
     this.add
-      .text(width / 2, height / 3, "Retro Paddle Ball", {
-        fontFamily: "Arial",
-        fontSize: 36,
+      .text(width / 2, height / 2.6, "Retro Paddle Ball", {
+        fontFamily: "Bitcount Prop Single",
+        fontSize: 42,
         color: "#ffffff",
       })
       .setOrigin(0.5);
 
     const startBtn = this.add
       .text(width / 2, height / 2, "Start Level 1", {
-        fontFamily: "Arial",
-        fontSize: 24,
+        fontFamily: "Bitcount Prop Single",
+        fontSize: 27,
         backgroundColor: "#00b894",
-        padding: { x: 16, y: 8 },
+        padding: { x: 16, y: 6 },
       })
       .setOrigin(0.5)
       .setInteractive({ useHandCursor: true });
@@ -36,8 +36,8 @@ export default class MenuScene extends Phaser.Scene {
         height - 40,
         "Use ← → to move the paddle. Press P to pause.",
         {
-          fontFamily: "Arial",
-          fontSize: 14,
+          fontFamily: "Bitcount Prop Single",
+          fontSize: 20,
           color: "#cccccc",
         }
       )

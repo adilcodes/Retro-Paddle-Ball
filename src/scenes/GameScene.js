@@ -20,7 +20,7 @@ export default class GameScene extends Phaser.Scene {
   init(data) {
     // level is passed from MenuScene or LevelCompleteScene
     this.level = data.level || 1;
-    this.levelTarget = this.level === 1 ? 50 : 100; // bricks to clear to complete level
+    this.levelTarget = this.level === 1 ? 1 : 2; // bricks to clear to complete level
   }
 
   create() {
@@ -80,15 +80,15 @@ export default class GameScene extends Phaser.Scene {
     this.keyP = this.input.keyboard.addKey(Phaser.Input.Keyboard.KeyCodes.P);
 
     // Score text
-    this.scoreText = this.add.text(10, 38, `Score: ${this.score}`, {
-      fontFamily: "Arial",
+    this.scoreText = this.add.text(10, 35, `Score: ${this.score}`, {
+      fontFamily: "Bitcount Prop Single",
       fontSize: 20,
       color: "#ffffff",
     });
 
     // Level indicator
     this.add.text(10, 10, `Level ${this.level}`, {
-      fontFamily: "Arial",
+      fontFamily: "Bitcount Prop Single",
       fontSize: 18,
       color: "#ffffff",
     });
@@ -99,8 +99,8 @@ export default class GameScene extends Phaser.Scene {
     // Game over text (hidden initially)
     this.gameOverText = this.add
       .text(width / 2, height / 2, "", {
-        fontFamily: "Arial",
-        fontSize: 28,
+        fontFamily: "Bitcount Prop Single",
+        fontSize: 30,
         color: "#ff4757",
       })
       .setOrigin(0.5);
@@ -155,8 +155,8 @@ export default class GameScene extends Phaser.Scene {
     const { width } = this.scale;
     this.pauseButton = this.add
       .text(width - 10, 10, "Pause", {
-        fontFamily: "Arial",
-        fontSize: 16,
+        fontFamily: "Bitcount Prop Single",
+        fontSize: 18,
         backgroundColor: "#0984e3",
         padding: { x: 10, y: 6 },
         color: "#fff",

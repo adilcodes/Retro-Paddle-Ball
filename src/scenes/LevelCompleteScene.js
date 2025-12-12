@@ -11,12 +11,12 @@ export default class LevelCompleteScene extends Phaser.Scene {
 
   create() {
     const { width, height } = this.scale;
-    this.add.rectangle(0, 0, width * 2, height * 2, 0x000000, 0.6).setOrigin(0);
+    this.add.rectangle(0, 0, width * 2, height * 2, 0x000000, 0.8).setOrigin(0);
 
     this.add
       .text(width / 2, height / 3, `Level ${this.level} Complete!`, {
-        fontFamily: "Arial",
-        fontSize: 32,
+        fontFamily: "Bitcount Prop Single",
+        fontSize: 35,
         color: "#ffffff",
       })
       .setOrigin(0.5);
@@ -27,7 +27,7 @@ export default class LevelCompleteScene extends Phaser.Scene {
 
     const nextBtn = this.add
       .text(width / 2, height / 2, nextLabel, {
-        fontFamily: "Arial",
+        fontFamily: "Bitcount Prop Single",
         fontSize: 20,
         backgroundColor: "#0984e3",
         padding: { x: 12, y: 8 },
@@ -50,7 +50,7 @@ export default class LevelCompleteScene extends Phaser.Scene {
     // Also add a "Quit" button
     const quitBtn = nextLevel <= 2 ? this.add
       .text(width / 2, height / 2 + 60, "Quit to Menu", {
-        fontFamily: "Arial",
+        fontFamily: "Bitcount Prop Single",
         fontSize: 18,
         backgroundColor: "#d63031",
         padding: { x: 10, y: 8 },
@@ -60,6 +60,7 @@ export default class LevelCompleteScene extends Phaser.Scene {
     
     if (quitBtn)
     quitBtn.on("pointerup", () => {
+      this.scene.stop("GameScene");
       this.scene.start("MenuScene");
     });
   }

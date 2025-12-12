@@ -14,20 +14,20 @@ export default class PauseScene extends Phaser.Scene {
     const { width, height } = this.scale;
 
     // A semi-transparent background
-    this.add.rectangle(0, 0, width * 2, height * 2, 0x000000, 0.5).setOrigin(0);
+    this.add.rectangle(0, 0, width * 2, height * 2, 0x000000, 0.8).setOrigin(0);
 
     this.add
       .text(width / 2, height / 3, "Paused", {
-        fontFamily: "Arial",
-        fontSize: 36,
+        fontFamily: "Bitcount Prop Single",
+        fontSize: 40,
         color: "#ffffff",
       })
       .setOrigin(0.5);
 
     const resumeBtn = this.add
       .text(width / 2, height / 2 - 10, "Resume", {
-        fontFamily: "Arial",
-        fontSize: 22,
+        fontFamily: "Bitcount Prop Single",
+        fontSize: 25,
         backgroundColor: "#00b894",
         padding: { x: 14, y: 8 },
       })
@@ -35,9 +35,9 @@ export default class PauseScene extends Phaser.Scene {
       .setInteractive({ useHandCursor: true });
 
     const quitBtn = this.add
-      .text(width / 2, height / 2 + 50, "Quit to Menu", {
-        fontFamily: "Arial",
-        fontSize: 22,
+      .text(width / 2, height / 2 + 50, "Quit Game", {
+        fontFamily: "Bitcount Prop Single",
+        fontSize: 18,
         backgroundColor: "#d63031",
         padding: { x: 14, y: 8 },
       })
