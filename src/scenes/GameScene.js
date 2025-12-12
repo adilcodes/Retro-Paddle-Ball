@@ -30,32 +30,35 @@ export default class GameScene extends Phaser.Scene {
     this.isGameOver = false;
     this.score = 0;
 
-    // Create paddle (a simple rectangle graphic)
-    this.paddle = this.add.rectangle(width / 2, height - 32, 140, 16, 0xffffff);
+    // Create paddle (a simple rectangle game object)
+    this.paddle = this.add
+      .rectangle(width / 2, height - 10, 140, 8, 0xffffff) // rectangle Game Object
+      .setRounded(20);
     this.physics.add.existing(this.paddle, false);
     this.paddle.body.setImmovable(true);
     this.paddle.body.setCollideWorldBounds(true);
 
     // Create ball
-    this.ball = this.add.circle(width / 2, height - 60, 8, 0xffeaa7);
-    this.physics.add.existing(this.ball);
-    this.ball.body.setCollideWorldBounds(true);
-    this.ball.body.onWorldBounds = true; // needed to detect which bound
-    this.ball.body.setBounce(1, 1);
-    this.ball.body.setVelocity(150, -500); // initial fire-up
+    this._createBall();
 
     // World bounds event: detect bottom collision
     this.physics.world.on("worldbounds", (body, up, down, left, right) => {
       if (body.gameObject !== this.ball) return;
       if (down) {
-        this.handleBallBottom();
+        this._handleBallBottom();
       }
       // left/right/top will bounce because body.setBounce(1)
     });
 
     // Create bricks group
     this.bricks = this.physics.add.staticGroup();
-    this.physics.add.collider(this.ball, this.bricks, this._onBallHitBrick, null, this);
+    this.physics.add.collider(
+      this.ball,
+      this.bricks,
+      this._onBallHitBrick,
+      null,
+      this
+    );
     this._spawnBricksForLevel(this.level);
 
     // Collisions
@@ -98,10 +101,10 @@ export default class GameScene extends Phaser.Scene {
 
     // Game over text (hidden initially)
     this.gameOverText = this.add
-      .text(width / 2, height / 2, "", {
+      .text(width / 2, height / 1.8, "", {
         fontFamily: "Bitcount Prop Single",
         fontSize: 30,
-        color: "#ff4757",
+        color: "#fb1326ff",
       })
       .setOrigin(0.5);
 
@@ -145,11 +148,23 @@ export default class GameScene extends Phaser.Scene {
 
     // If ball somehow gets stuck below bottom (defensive) call handleBallBottom
     if (this.ball.y > this.scale.height + 40) {
-      this.handleBallBottom();
+      this._handleBallBottom();
     }
   }
 
-  // --- helpers ---
+  // --- Helpers ---
+
+  _createBall() {
+    const { width, height } = this.scale;
+
+    this.ball = this.add.image(width / 2, height - 60, "ball").setScale(0.047);
+
+    this.physics.add.existing(this.ball);
+    this.ball.body.setCollideWorldBounds(true);
+    this.ball.body.onWorldBounds = true; // needed to detect which bound
+    this.ball.body.setBounce(1, 1);
+    this.ball.body.setVelocity(150, -500); // initial fire-up
+  }
 
   _createPauseButton() {
     const { width } = this.scale;
@@ -179,11 +194,11 @@ export default class GameScene extends Phaser.Scene {
     }
 
     // Level tuning
-    const totalBricks = level === 1 ? 60 : 120;
+    const totalBricks = level === 1 ? 40 : 60;
     const cols = 10; // bricks per row
     const rows = Math.ceil(totalBricks / cols);
-    const brickWidth = 60;
-    const brickHeight = 20;
+    const brickWidth = 79;
+    const brickHeight = 31;
     const gap = 8;
 
     // Spawn region: above the middle of the canvas
@@ -197,16 +212,9 @@ export default class GameScene extends Phaser.Scene {
       for (let c = 0; c < cols; c++) {
         if (count >= totalBricks) break;
         const x = startX + c * (brickWidth + gap);
-        const y = startY + r * (brickHeight + gap);
-        const color = Phaser.Display.Color.HSVToRGB(
-          (c / cols) * 0.6,
-          0.7,
-          0.9
-        ).color;
-        const rect = this.add
-          .rectangle(x, y, brickWidth, brickHeight, color)
-          .setOrigin(0.5);
-        this.bricks.add(rect);
+        const y = startY + r * (brickHeight + (gap + 10)); // extra gap vertically
+        const brick = this.add.image(x, y, "brick").setOrigin(0.5);
+        this.bricks.add(brick);
         count++;
       }
       if (count >= totalBricks) break;
@@ -248,7 +256,7 @@ export default class GameScene extends Phaser.Scene {
     }
   }
 
-  handleBallBottom() {
+  _handleBallBottom() {
     if (this.isGameOver) return;
     this.isGameOver = true;
 

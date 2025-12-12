@@ -16,7 +16,7 @@ const GameComponent = ({ width = 800, height = 600 }) => {
       width,
       height,
       parent: containerRef.current,
-      backgroundColor: "#222831",
+      backgroundColor: "#27446D",
       physics: {
         default: "arcade",
         arcade: {

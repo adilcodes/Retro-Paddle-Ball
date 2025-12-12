@@ -98,6 +98,7 @@
         1- Game Scene Left To Study
         2- In config: physics, scale.
         3- this.input.keyboard.on("keydown-P", f)
+        4- .call(this) in Js
 -->
 
 <!-- 

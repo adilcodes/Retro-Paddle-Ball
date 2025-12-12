@@ -1,14 +1,21 @@
 import Phaser from "phaser";
+import GameScene from "./GameScene";
 
 export default class MenuScene extends Phaser.Scene {
   constructor() {
     super({ key: "MenuScene" });
+
+    // Internal State
+    this.gameSceneObj = new GameScene();
   }
 
   create() {
+    this.add.image(450, 350, "menuBg");
+    this.gameSceneObj._createBall.call(this);
+
     const { width, height } = this.scale;
     this.add
-      .text(width / 2, height / 2.6, "Retro Paddle Ball", {
+      .text(width / 2, height / 2.4, "Retro Paddle Ball", {
         fontFamily: "Bitcount Prop Single",
         fontSize: 42,
         color: "#ffffff",
@@ -16,10 +23,10 @@ export default class MenuScene extends Phaser.Scene {
       .setOrigin(0.5);
 
     const startBtn = this.add
-      .text(width / 2, height / 2, "Start Level 1", {
+      .text(width / 2, height / 1.9, "Start Level 1", {
         fontFamily: "Bitcount Prop Single",
         fontSize: 27,
-        backgroundColor: "#00b894",
+        backgroundColor: "#4d94ffff",
         padding: { x: 16, y: 6 },
       })
       .setOrigin(0.5)
