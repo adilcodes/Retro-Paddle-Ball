@@ -8,4 +8,7 @@ body,
     background: #111;
     color: #fff;
     font-family: "Bitcount Prop Single", system-ui;
+    display: flex;
+    justify-content: center;
+    align-items: center;
 }
