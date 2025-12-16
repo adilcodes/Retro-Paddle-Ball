@@ -84,26 +84,55 @@
 - **this.game.pause()**: If you want to pause everything in the game, including input events, animations, and the main game loop, you can use the game.pause() method.
     - In any Scene, access the game instance and pause everything.
 
+- **.destroy()**: The .destroy() method in Phaser, is used to permanently remove a Game Object (like a sprite, image, or text), Scene, or the entire Game instance from memory and free its resources. Destroyed objects cannot be reused.
 
-<!-- 
-    Things to read:
-        1- this.scale
-        2- setInteractive
-        3- Events
-        4- rectangle (shapes) 
--->
+- **Events In Phaser**: Events are a way for one system to send a signal, that other systems may listen for and then act upon.
+    - **Detailed**: Phaser events are core signals dispatched by game systems (like input, animations, physics, scenes) when things happen (e.g., mouse click, animation finish, scene load), allowing your game code to listen and react. Most objects in Phaser (Sprites, Scenes, Input Manager, etc.) are Event Emitters, meaning they can send out signals.
 
-<!-- 
-    Code Things to understand:
-        1- Game Scene Left To Study
-        2- In config: physics, scale.
-        3- this.input.keyboard.on("keydown-P", f)
-        4- .call(this) in Js
--->
+- **setInteractive()**: In Phaser, the setInteractive() method is used to enable a Game Object (such as a Sprite, Image, or Text) to receive input events like clicks, touches, or mouse overs.
+    - Calling setInteractive() with no arguments automatically creates a rectangular hit area that matches the size of the Game Object's texture.
+    - Example: `this.add.image(150, 300, 'logo').setInteractive();`
+        - You can then listen for various input events on the object itself.
+    - **Disabling and Removing Interactivity**:
+        - To temporarily disable input, use `disableInteractive()`.
+        - To completely remove all input functionality, use `removeInteractive()`.
+    - Note that a **group is a collection**, not a single Game Object, so you cannot call setInteractive() on the group directly. You must iterate through the children of the group and set them interactive individually. **(Imp:** A Group is not a display object — it’s just a container/manager for game objects.**)**
+
+- **Shapes In Phaser**: In Phaser (v3), “shapes” usually means basic geometric shapes you can draw or use as game objects.
+    1. **Graphics Object (most common)**: To draw shapes manually.
+        - **Example**: `const graphics = this.add.graphics();`
+            - `graphics.method(values);`
+        - **Best for UI, custom shapes.**
+    2. **Shape Game Objects (simpler & faster)**: Phaser also provides built-in shape objects.
+        - **Example**: `this.add.rectangle(x, y, w, h, color);`
+        - These are GameObjects, so they support:
+            - `setAlpha()`
+            - `setScale()`
+            - `setRotation()`
+            - `setInteractive()`
+
+- **Physics + Shapes**: Shapes don’t automatically have physics, but you can add them:
+    - **Example**: `const rect = this.add.rectangle(200, 200, 100, 50, 0xff0000);`
+        - **`this.physics.add.existing(rect);`**
+    - **Imp**: Arcade Physics bodies are always rectangles or circles, even for triangles or polygons.
+
+- **Imp Note (About Shapes)**: Performance-critical => Use Shape GameObjects.
+
+- **arcade: { gravity: { y: 0 }, }**: `gravity` defines the **global gravitational acceleration** applied to all Arcade Physics bodies in the scene.
+    - `{ y: 0 }`: 
+        - **There is no gravity at all**
+        - Objects will **not fall** unless you apply velocity or acceleration manually.
+
+- **Scale (In Config)**: Scale Manager - The Phaser Scale Manager is the core system that handles resizing, scaling, and aligning your game's canvas to fit different screen sizes, ensuring your game looks good everywhere.
+            
+- **this.scale**: In Phaser 3, this.scale refers to the Scale Manager.
+
+
+### GPT Chat:
+- [Open Link](https://chatgpt.com/share/6939457f-39d0-8000-87c3-2e6bbce5be33)
+    - ⚠️ **Correction**: When I asked **"What are the events in Phaser?"** in the chat, the answer mentioned two event names that are incorrect. The first one is the physics event `collision`, which should actually be `collide`, and the second one is `delayedCall`, which is not an event.
+    
 
 <!-- 
     In React, it's important to clean up any resources that were created or initialized during the component's lifecycle to prevent memory leaks and other potential issues when the component unmounts. So Phaser needs to be destroyed on unmount
 -->
-
-### GPT Chat:
-[Open Link](https://chatgpt.com/share/6939457f-39d0-8000-87c3-2e6bbce5be33)
